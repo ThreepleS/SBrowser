@@ -1,0 +1,71 @@
+name: sbrowser
+description: A cross-platform AI-powered browser for Windows and Android.
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+  flutter: '>=3.22.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # WebView
+  webview_windows: ^0.4.0        # Windows WebView2 (Chromium-based)
+  flutter_inappwebview: ^6.1.5   # Android WebView (Chromium-based)
+
+  # State Management
+  flutter_riverpod: ^2.5.1
+  riverpod_annotation: ^2.3.5
+
+  # Navigation
+  go_router: ^14.2.7
+
+  # Supabase (Sync + Auth)
+  supabase_flutter: ^2.5.6
+
+  # AI / Gemini
+  google_generative_ai: ^0.4.6
+
+  # Storage
+  hive_flutter: ^1.1.0
+  path_provider: ^2.1.4
+
+  # Utilities
+  uuid: ^4.4.2
+  http: ^1.2.2
+  dio: ^5.6.0
+  freezed_annotation: ^2.4.4
+  json_annotation: ^4.9.0
+
+  # UI / Animations
+  flutter_animate: ^4.5.0
+  lottie: ^3.1.2
+  cached_network_image: ^3.3.1
+  google_fonts: ^6.2.1
+  glassmorphism: ^3.0.0
+  flutter_colorpicker: ^1.1.0
+
+  # Platform
+  window_manager: ^0.3.9         # Windows window control
+  system_theme: ^2.3.1           # System dark/light mode
+  url_launcher: ^6.3.1
+  share_plus: ^10.0.2
+  clipboard: ^0.1.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  build_runner: ^2.4.12
+  freezed: ^2.5.7
+  json_serializable: ^6.8.0
+  riverpod_generator: ^2.4.3
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/animations/
+    - assets/icons/

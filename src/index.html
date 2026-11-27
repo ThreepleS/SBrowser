@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark-obsidian">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SBrowser</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Toast Notification for In-Development Features -->
+  <div id="toast-notification" class="toast-notification hidden">
+    <div class="toast-icon">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+    </div>
+    <span id="toast-message" class="toast-message">Функция находится в разработке</span>
+  </div>
+
+  <!-- Unique Modern Titlebar with Integrated Floating Tabs -->
+  <div class="browser-topbar">
+    <!-- Brand Mark & Space Switcher -->
+    <div class="topbar-left">
+      <div class="brand-badge" title="SBrowser">
+        <svg class="brand-logo-svg" width="20" height="20" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="9" fill="url(#brand-grad)"/>
+          <path d="M19.5 10H13.5C12.1193 10 11 11.1193 11 12.5C11 13.8807 12.1193 15 13.5 15H18.5C19.8807 15 21 16.1193 21 17.5C21 18.8807 19.8807 20 18.5 20H12.5" stroke="#ffffff" stroke-width="2.7" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="brand-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#6366f1"/>
+              <stop offset="0.5" stop-color="#06b6d4"/>
+              <stop offset="1" stop-color="#a855f7"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="workspace-pill placeholder-trigger" data-feature="Рабочие пространства" title="Пространства">
+        <span class="workspace-pill-title">Личное</span>
+        <svg class="chevron-rot" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Floating Island Tabs -->
+    <div class="tabs-island-wrapper">
+      <div class="tabs-scroll-lane" id="tabs-list">
+        <!-- Tabs generated dynamically by renderer.js -->
+      </div>
+      <button id="btn-new-tab" class="tab-create-btn" title="Новая вкладка (Ctrl+T)">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Right Controls: Profile & Windows Controls -->
+    <div class="topbar-right">
+      <button class="topbar-icon-btn placeholder-trigger" data-feature="Профиль пользователя" title="Профиль">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </button>
+      <div class="window-controls-group">
+        <button class="win-action-btn win-min" id="btn-win-minimize" title="Свернуть">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </button>
+        <button class="win-action-btn win-max" id="btn-win-maximize" title="Развернуть">
+          <svg id="icon-win-maximize" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          </svg>
+          <svg id="icon-win-restore" class="hidden" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="6" y="2" width="16" height="16" rx="2"></rect>
+            <path d="M2 7h14v14H2z"></path>
+          </svg>
+        </button>
+        <button class="win-action-btn win-close" id="btn-win-close" title="Закрыть">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unique Floating Command / Navigation Bar -->
+  <header class="command-bar-surface">
+    <!-- Navigation Buttons -->
+    <div class="nav-actions-cluster">
+      <button id="btn-back" class="cmd-btn" title="Назад (Alt+Left)" disabled>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+      </button>
+      <button id="btn-forward" class="cmd-btn" title="Вперед (Alt+Right)" disabled>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </button>
+      <button id="btn-reload" class="cmd-btn" title="Обновить (Ctrl+R / F5)">
+        <svg id="reload-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <polyline points="1 20 1 14 7 14"></polyline>
+          <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+        </svg>
+        <svg id="stop-icon" class="hidden" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <button id="btn-home" class="cmd-btn" title="Главная">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Modern Unified Omnibox Capsule -->
+    <div class="omnibox-capsule" id="omnibox-container">
+      <div class="omnibox-leading-badge" id="security-badge" title="Безопасность">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+      </div>
+
+      <input type="text" id="address-bar" placeholder="Поиск в интернете или URL адрес..." spellcheck="false" autocomplete="off" />
+
+      <div class="omnibox-trailing-actions">
+        <button id="btn-bookmark" class="omnibox-tool-btn" title="В закладки">
+          <svg id="star-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Linear Loading Indicator -->
+      <div id="loading-bar" class="command-loading-bar"></div>
+    </div>
+
+    <!-- Right Quick Actions -->
+    <div class="toolbar-tools-cluster">
+      <!-- Minimalist Modern AI Pill (Placeholder) -->
+      <button class="ai-capsule-btn placeholder-trigger" data-feature="SBrowser AI Ассистент" title="AI Ассистент">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+        <span>S-AI</span>
+      </button>
+
+      <!-- Theme Switcher -->
+      <button class="cmd-btn" id="btn-theme-switcher" title="Темы оформления">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 2a7 7 0 0 0 0 14c2.5 0 4-1.5 4-3.5 0-1.2-.8-2-1.8-2H12"></path>
+          <circle cx="8" cy="10" r="1" fill="currentColor"></circle>
+          <circle cx="12" cy="7" r="1" fill="currentColor"></circle>
+          <circle cx="16" cy="10" r="1" fill="currentColor"></circle>
+        </svg>
+      </button>
+
+      <!-- Bookmarks List -->
+      <button id="btn-bookmarks-panel" class="cmd-btn" title="Закладки">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+        </svg>
+      </button>
+
+      <!-- History List -->
+      <button id="btn-history-panel" class="cmd-btn" title="История посещений">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+      </button>
+
+      <!-- DevTools Toggle -->
+      <button id="btn-devtools" class="cmd-btn" title="Инспектор разработчика (F12)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="16 18 22 12 16 6"></polyline>
+          <polyline points="8 6 2 12 8 18"></polyline>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Theme Selector Menu -->
+  <div class="theme-dropdown hidden" id="theme-dropdown">
+    <div class="theme-dropdown-header">Тема оформления</div>
+    <div class="theme-option active" data-theme-name="dark-obsidian">
+      <span class="theme-color-dot" style="background: linear-gradient(135deg, #181b2a, #6366f1);"></span>
+      <span class="theme-name">Obsidian Glass</span>
+    </div>
+    <div class="theme-option" data-theme-name="cyberpunk">
+      <span class="theme-color-dot" style="background: linear-gradient(135deg, #0a1128, #00f2fe);"></span>
+      <span class="theme-name">Electric Cyan</span>
+    </div>
+    <div class="theme-option" data-theme-name="aurora">
+      <span class="theme-color-dot" style="background: linear-gradient(135deg, #092628, #10b981);"></span>
+      <span class="theme-name">Nordic Emerald</span>
+    </div>
+    <div class="theme-option" data-theme-name="sunset">
+      <span class="theme-color-dot" style="background: linear-gradient(135deg, #240b15, #f43f5e);"></span>
+      <span class="theme-name">Velvet Crimson</span>
+    </div>
+  </div>
+
+  <!-- Side Panels (Bookmarks / History) -->
+  <aside id="side-panel" class="side-panel hidden">
+    <div class="side-panel-header">
+      <h3 id="side-panel-title">Закладки</h3>
+      <button id="btn-close-panel" class="panel-close-btn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div id="side-panel-content" class="side-panel-content">
+      <!-- Items dynamically populated -->
+    </div>
+  </aside>
+
+  <!-- Main Web Views Viewport -->
+  <main id="webviews-container" class="webviews-container">
+    <!-- Webviews and Speed Dial dynamically injected -->
+  </main>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

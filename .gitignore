@@ -1,0 +1,43 @@
+# Dart/Flutter
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+build/
+*.g.dart
+*.freezed.dart
+
+# Environment / Secrets
+lib/core/config/app_secrets.dart
+.env
+.env.local
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Windows
+windows/runner/flutter_window.cpp.bak
+
+# Android
+android/app/google-services.json
+android/.gradle/
+android/captures/
+
+# Build artifacts
+*.apk
+*.aab
+*.exe
+*.msix
+
+# Node / Logs / Local agent dirs
+node_modules/
+err.log
+out.log
+.agents/
